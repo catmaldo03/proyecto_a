@@ -4,7 +4,7 @@ Repo:
         Recurso (Probablemente su propia tabla) - de momento link, imagenes y archivos
             Ver, porque los recursos pueden ser paginas web, proyecto ar, vr, webGL, imagenes, videos, etc, hasta mezcla de digital y fisico
         Autor (Probablemente su propia tabla)
-        Previsualizacion del Contenido???
+        Previsualizacion del Contenido??? NO?
         Activo??? Si - No
         Tipo/Categoria
     Acciones:
