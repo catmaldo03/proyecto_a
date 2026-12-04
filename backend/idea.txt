@@ -6,7 +6,7 @@ Repo (Papeles):
         Autor (Probablemente su propia tabla)
         Activo??? Si - No
         Tipo/Categoria
-        Publico Objetivo????
+        Publico Objetivo????aaa
     Acciones:
         Crearlos
         Editarlos
