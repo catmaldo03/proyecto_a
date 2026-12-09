@@ -78,21 +78,18 @@ func DeleteUser(c *gin.Context) {
 		})
 		return
 	}
-	hardDelete := c.Query("hard") == "true"
-	if hardDelete {
-		// Permanently delete the record
-		// Use Unscoped to bypass soft delete behavior
-		result := config.DB.Unscoped().Delete(&user)
-		if result.Error != nil {
-			c.JSON(http.StatusInternalServerError, gin.H{
-				"error": "Failed to delete user",
-			})
-			return
-		}
-		c.JSON(http.StatusOK, gin.H{
-			"message": "User permanently deleted",
+
+	resulta := config.DB.Unscoped().Delete(&user)
+	if resulta.Error != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Failed to delete user",
 		})
+		return
 	}
+	c.JSON(http.StatusOK, gin.H{
+		"message": "User permanently deleted",
+	})
+
 }
 func EditUser(c *gin.Context) {
 	id := c.Param("id")

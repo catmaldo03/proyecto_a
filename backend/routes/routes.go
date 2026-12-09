@@ -14,6 +14,8 @@ func SetUpRoutes(router *gin.Engine) {
 			users.POST("", handlers.CreateUser)
 			users.GET("", handlers.ListUsers)
 			users.GET("/:id", handlers.GetUser)
+			users.PATCH("/:id", handlers.EditUser)
+			users.DELETE("/:id", handlers.DeleteUser)
 		}
 	}
 
