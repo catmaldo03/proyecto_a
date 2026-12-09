@@ -37,8 +37,11 @@ Usuarios: (Esto es ideal, pero lo otro es lo minimo)
         Un tercero, un punto medio entre los dos usuarios -> admin de sistemas, admin de recursos.
     Contenido:
         Nombre
-        Tipo
+        Tipo (ROL)
         Contrasenia (aplicar hashing)
         - anti fuerza bruta y cosas asi
     
+    Tabla propia para el webtoken
+        Con tiempo
+        EN caso de recuperacion, web token de un solo uso
 
