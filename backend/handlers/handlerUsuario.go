@@ -14,10 +14,12 @@ import (
 type UserInput struct {
 	Username string `json:"username" binding:"required"`
 	Password string `json:"password" binding:"required,min=6"`
+	Rol      string `json:"rol" binding:"required"`
 }
 type EditUserInput struct {
 	Username *string `json:"username" binding:"omitempty"`
 	Password *string `json:"password" binding:"omitempty,min=6"`
+	Rol      *string `json:"rol" binding:"omitempty"`
 }
 
 func CreateUser(c *gin.Context) {
@@ -43,7 +45,7 @@ func CreateUser(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusCreated, gin.H{"message": "User created successfully", "user": user})
+	c.JSON(http.StatusCreated, gin.H{"message": "Usuario creado con exito", "user": user})
 }
 func GetUser(c *gin.Context) {
 	id := c.Param("id")
@@ -117,6 +119,9 @@ func EditUser(c *gin.Context) {
 	}
 	if input.Password != nil {
 		updates["password"] = *input.Password
+	}
+	if input.Rol != nil {
+		updates["rol"] = *input.Username
 	}
 	results := config.DB.Model(&user).Updates(updates)
 	if results.Error != nil {
