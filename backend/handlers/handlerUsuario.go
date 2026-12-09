@@ -15,6 +15,10 @@ type UserInput struct {
 	Username string `json:"username" binding:"required"`
 	Password string `json:"password" binding:"required,min=6"`
 }
+type EditUserInput struct {
+	Username *string `json:"username" binding:"omitempty"`
+	Password *string `json:"password" binding:"omitempty,min=6"`
+}
 
 func CreateUser(c *gin.Context) {
 	var input UserInput
@@ -63,4 +67,71 @@ func ListUsers(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, users)
+}
+func DeleteUser(c *gin.Context) {
+	id := c.Param("id")
+	var user models.User
+	result := config.DB.First(&user, id)
+	if result.Error != nil {
+		c.JSON(http.StatusNotFound, gin.H{
+			"error": "No se encontro al usuario",
+		})
+		return
+	}
+	hardDelete := c.Query("hard") == "true"
+	if hardDelete {
+		// Permanently delete the record
+		// Use Unscoped to bypass soft delete behavior
+		result := config.DB.Unscoped().Delete(&user)
+		if result.Error != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{
+				"error": "Failed to delete user",
+			})
+			return
+		}
+		c.JSON(http.StatusOK, gin.H{
+			"message": "User permanently deleted",
+		})
+	}
+}
+func EditUser(c *gin.Context) {
+	id := c.Param("id")
+	var user models.User
+	result := config.DB.First(&user, id)
+	if result.Error != nil {
+		c.JSON(http.StatusNotFound, gin.H{
+			"error": "No se encontro al usuario",
+		})
+		return
+	}
+	var input EditUserInput
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error":   "Validation failed",
+			"details": err.Error(),
+		})
+		return
+	}
+	// Build a map of fields to update
+	// This allows for partial updates without overwriting with zero values
+	updates := make(map[string]interface{})
+	if input.Username != nil {
+		updates["username"] = *input.Username
+	}
+	if input.Password != nil {
+		updates["password"] = *input.Password
+	}
+	results := config.DB.Model(&user).Updates(updates)
+	if results.Error != nil {
+		c.JSON(http.StatusConflict, gin.H{
+			"error": "Update failed",
+		})
+		return
+	}
+	config.DB.First(&user, id)
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Usuario editado con exito",
+		"user":    user,
+	})
 }
