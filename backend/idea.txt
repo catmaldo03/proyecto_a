@@ -45,3 +45,25 @@ Usuarios: (Esto es ideal, pero lo otro es lo minimo)
         Con tiempo
         EN caso de recuperacion, web token de un solo uso
 
+TIENE LOGO EL LAB, en alguna parte puede ir el logo de la umag
+
+Creo que tengo que actualizar el gitignore
+
+
+
+FALTA:
+    General:
+        CONECTAR CON LA BASE DE DATOS (URGENTE)
+        Aplicacion de WebToken
+        Aplicacion de hashing
+----------FRONT-----------------------------------
+    Paginas:
+        Editar Usuario
+        - Los mismo tipos de paginas para lo que corresponda
+    Decoracion:
+        Crear Usuario - Centrar formulario, fondo mas llamativo, distingirlo del fondo (¿Container?)
+        Mejor header
+    Otros:
+        Mensaje popup de warning al eleminar el usuario.
+        Sidebar o header
+        ver como poner limites a archivos, como enviarlos al backend 
